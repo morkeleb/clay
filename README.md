@@ -212,7 +212,7 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for development
 
 ### Prerequisites
 
-- Node.js 14 or higher
+- Node.js 20 or higher
 - npm 7 or higher
 
 ### Getting Started for Contributors

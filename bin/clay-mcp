@@ -6,7 +6,12 @@
  * It can be run globally after installing clay-generator.
  */
 
+if (!require('./check-node-version').checkNodeVersion('clay-mcp')) {
+  process.exit(1);
+}
+
 const path = require('path');
+const { pathToFileURL } = require('url');
 const { spawn } = require('child_process');
 
 // Determine if we're in development (source files exist) or production (dist files)
@@ -55,5 +60,9 @@ if (isDev) {
     process.exit(1);
   }
 
-  require(mcpPath);
+  // The server is an ES module: load it with import(), not require().
+  import(pathToFileURL(mcpPath).href).catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
 }

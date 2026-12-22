@@ -28,6 +28,9 @@
     "format": "prettier --write 'src/**/*.ts' 'test/**/*.ts' 'index.ts'",
     "format:check": "prettier --check 'src/**/*.ts' 'test/**/*.ts' 'index.ts'"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "bin": {
     "clay": "bin/clay-dev",
     "clay-mcp": "bin/clay-mcp"

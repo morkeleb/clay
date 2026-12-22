@@ -11,6 +11,9 @@ done
 SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
+# Stop with a fix-it message on an unsupported Node.js release
+node "$SCRIPT_DIR/check-node-version.js" clay || exit 1
+
 # Prefer compiled version if it exists, otherwise try ts-node
 if [ -f "$PROJECT_ROOT/dist/index.js" ]; then
   # Production mode or built dev: use compiled JavaScript
