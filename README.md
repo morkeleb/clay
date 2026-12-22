@@ -212,7 +212,7 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for development
 
 ### Prerequisites
 
-- Node.js 20 or higher
+- Node.js 20.19 or higher (the test runner, mocha 12, needs it; Clay itself runs on Node.js 20)
 - npm 7 or higher
 
 ### Getting Started for Contributors

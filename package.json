@@ -68,7 +68,7 @@
     "lodash": "^4.17.21",
     "lodash-inflection": "^1.5.0",
     "marked": "^15.0.12",
-    "minimatch": "^11.0.4",
+    "minimatch": "^11.0.21",
     "resolve-global": "^1.0.0",
     "zod": "^4.6.7"
   },
@@ -83,14 +83,14 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^24.10.0",
     "@types/sinon": "^17.0.4",
-    "@typescript-eslint/eslint-plugin": "^8.46.3",
-    "@typescript-eslint/parser": "^8.46.3",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "chai": "^4.3.4",
     "decache": "^4.6.0",
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
-    "mocha": "^8.3.2",
+    "mocha": "^12.0.3",
     "mock-require": "^3.0.3",
     "prettier": "^3.6.2",
     "sinon": "^10.0.0",
@@ -102,6 +102,10 @@
     "fsevents@2.3.2": true
   },
   "overrides": {
-    "underscore": "^1.13.8"
+    "underscore": "^1.13.8",
+    "mocha": {
+      "minimatch": "^11.0.21",
+      "glob": "^14.0.6"
+    }
   }
 }

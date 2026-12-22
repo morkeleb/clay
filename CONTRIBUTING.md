@@ -26,7 +26,7 @@ Clay is a TypeScript-based code generator that uses JSON models and Handlebars t
 
 ### Prerequisites
 
-- Node.js 20 or higher
+- Node.js 20.19 or higher (the test runner, mocha 12, needs it; Clay itself runs on Node.js 20)
 - npm 7 or higher
 - Git
 

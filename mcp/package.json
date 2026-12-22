@@ -34,5 +34,8 @@
     "@types/node": "^24.10.0",
     "tsx": "^4.19.2",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "underscore": "^1.13.8"
   }
 }
