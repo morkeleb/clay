@@ -7,6 +7,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import { normalizeClayPath } from '../clay_file';
 
 /**
  * Recursively collect all include file paths from a model JSON file.
@@ -315,8 +316,9 @@ export function computeInputHash(
   const hash = crypto.createHash('md5');
   hash.update(`clay:${clayVersion}\n`);
 
-  // Sort for deterministic ordering
-  const sorted = [...filePaths].sort();
+  // generate() runs in the .clay directory. Use the same relative paths as
+  // the ledger so moving the worktree doesn't change the hash or sort order.
+  const sorted = filePaths.map(normalizeClayPath).sort();
 
   for (const filePath of sorted) {
     try {
