@@ -234,7 +234,11 @@ clay test-path ./clay/model.json "$.model.types[*].fields[?(@.type=='array')]"</
             Track which non-touch files Clay owns (for generate orphan cleanup
             and <code>clean</code>)
           </li>
-          <li>Content checksums for incremental generate (hash skip)</li>
+          <li>
+            Skip unchanged models across worktrees. The input hash includes
+            file contents, paths relative to the <code>.clay</code> directory,
+            and the Clay version.
+          </li>
           <li>Prevent accidental modification of generated files</li>
           <li>Share configuration across team members</li>
         </ul>

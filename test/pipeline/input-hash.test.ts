@@ -395,6 +395,34 @@ describe('input-hash', () => {
   });
 
   describe('computeInputHash', () => {
+    it('keeps the same hash across worktrees, including missing inputs', () => {
+      const originalCwd = process.cwd();
+      function hashIn(worktree: string): string {
+        const root = path.join(testDir, worktree);
+        const model = 'models/model.json';
+        fs.outputJsonSync(path.join(root, model), { include: 'missing.json' });
+        process.chdir(root);
+        return computeInputHash(collectModelDependencies(model), '0.3.0');
+      }
+
+      try {
+        expect(hashIn('main')).to.equal(hashIn('worktrees/feature'));
+      } finally {
+        process.chdir(originalCwd);
+      }
+    });
+
+    it('distinguishes identical inputs at different relative paths', () => {
+      const a = path.join(testDir, 'a', 'template.txt');
+      const b = path.join(testDir, 'b', 'template.txt');
+      fs.outputFileSync(a, 'same');
+      fs.outputFileSync(b, 'same');
+
+      expect(computeInputHash([a], '0.3.0')).to.not.equal(
+        computeInputHash([b], '0.3.0')
+      );
+    });
+
     it('produces a consistent hash for the same files', () => {
       const f = path.join(testDir, 'file.txt');
       fs.writeFileSync(f, 'content');
